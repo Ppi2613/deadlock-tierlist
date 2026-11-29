@@ -1,9 +1,11 @@
 import { useState } from "react";
 import type { HeroStat } from "../types";
 import { median } from "../lib/meta";
+import { useAssets } from "../data/useAssets";
 
 export default function ScatterChart({ stats }: { stats: HeroStat[] }) {
   const pts = stats.filter((s) => s.group === "tiered");
+  const { hero } = useAssets();
   const [hover, setHover] = useState<HeroStat | null>(null);
   if (!pts.length) return <p className="text-sm text-zinc-500">ยังไม่มีตัวละครที่ขึ้นเทียร์ได้</p>;
   const W = 720, H = 420, P = 44;
@@ -25,7 +27,7 @@ export default function ScatterChart({ stats }: { stats: HeroStat[] }) {
         {pts.map((p) => (
           <g key={p.name} onMouseEnter={() => setHover(p)} onMouseLeave={() => setHover(null)}>
             <clipPath id={`c-${p.name.replace(/\W/g, "")}`}><circle cx={X(p.presence)} cy={Y(p.wr)} r={14} /></clipPath>
-            <image href={p.icon} x={X(p.presence) - 14} y={Y(p.wr) - 14} width={28} height={28} clipPath={`url(#c-${p.name.replace(/\W/g, "")})`} />
+            <image href={hero(p.name) ?? p.icon} preserveAspectRatio="xMidYMin slice" x={X(p.presence) - 14} y={Y(p.wr) - 14} width={28} height={28} clipPath={`url(#c-${p.name.replace(/\W/g, "")})`} />
             <circle cx={X(p.presence)} cy={Y(p.wr)} r={14} fill="none" stroke="#fbbf24" strokeWidth={1.5} />
           </g>
         ))}

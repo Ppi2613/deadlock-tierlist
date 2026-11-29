@@ -13,7 +13,7 @@ const TIER_CLS: Record<Tier, string> = {
   B: "bg-green-500 text-black", C: "bg-sky-500 text-black", D: "bg-zinc-600 text-white",
 };
 type Key = "metascore" | "wr" | "pick" | "ban" | "name";
-const COLS: [Key, string, string][] = [["name", "ตัวละคร", "w-44"], ["metascore", "Meta", "w-20"], ["wr", "WR %", "w-24"], ["pick", "Pick %", "w-14"], ["ban", "Ban %", "w-14"]];
+const COLS: [Key, string, string][] = [["name", "ตัวละคร", "w-48"], ["metascore", "Meta", "w-20"], ["wr", "WR %", "w-24"], ["pick", "Pick %", "w-14"], ["ban", "Ban %", "w-14"]];
 
 export default function App() {
   const [patches, setPatches] = useState<PatchData[]>([]);
@@ -82,7 +82,7 @@ export default function App() {
         </select>
       </div>
 
-      <div className="mb-1 hidden gap-3 pl-[7rem] pr-3 text-xs text-zinc-500 md:flex">
+      <div className="mb-1 hidden gap-3 pl-[8.5rem] pr-3 text-xs text-zinc-500 md:flex">
         {COLS.map(([k, l, w]) => (
           <button key={k} onClick={() => clickCol(k)} className={`${w} text-left hover:text-zinc-200 ${k === key ? "text-amber-300" : ""}`}>{l}{k === key ? (dir === -1 ? " ↓" : " ↑") : ""}</button>
         ))}

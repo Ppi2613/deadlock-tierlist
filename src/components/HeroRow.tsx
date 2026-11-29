@@ -1,13 +1,16 @@
 import type { HeroStat } from "../types";
+import { useAssets } from "../data/useAssets";
 import ItemIcon, { wrColor } from "./ItemIcon";
+import SmartImg from "./SmartImg";
 
 export default function HeroRow({ s, trend }: { s: HeroStat; trend?: number }) {
   const nodata = s.group === "nodata";
+  const { hero } = useAssets();
   const f = (x: number) => x.toFixed(1);
   return (
     <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 md:flex-nowrap ${s.group !== "tiered" ? "opacity-70" : ""}`}>
-      <div className="flex w-44 items-center gap-2">
-        <img src={s.icon} alt="" className="h-10 w-10 rounded-full" />
+      <div className="flex w-48 items-center gap-2">
+        <SmartImg src={hero(s.name)} fallback={s.icon} alt={s.name} w={56} h={56} className="rounded-lg object-cover object-top" />
         <span className="font-medium">{s.name}</span>
       </div>
       <div className="w-20 tabular-nums">
